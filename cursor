@@ -1,0 +1,45 @@
+DECLARE @NAME VARCHAR(100);
+
+	DECLARE CRS CURSOR
+	FOR 
+	SELECT * FROM TABLOISMI
+
+	OPEN CRS
+	FETCH NEXT FROM CRS INTO @NAME
+	WHILE @@FETCH_STATUS=0
+		BEGIN
+		PRINT @NAME
+		FETCH NEXT FROM CRS INTO @NAME
+		END
+	CLOSE CRS
+	DEALLOCATE CRS
+
+
+	CREATE DATABASE OGRENCILER;
+use OGRENCILER
+CREATE TABLE OGRENCI(
+ID int primary key identity(1,1),
+OGR_NO int,
+OGR_AD nvarchar(100),
+OGR_SOYAD nvarchar(100)
+);
+DECLARE @id int;
+DECLARE @isim nvarchar(100), @soyisim nvarchar(100);
+
+SET @id = 1;
+
+WHILE(@id <=30)
+BEGIN
+	SET @isim = 'isim' + CAST(@id as varchar(100))
+	SET @soyisim = 'soyisim' + CAST(@id as varchar(100))
+
+	insert into OGRENCI(OGR_AD,OGR_SOYAD) values(@isim,@soyisim)
+	if(@id % 2 = 0)
+		set @isim = 'çift- ' +@isim + ' ' + @soyisim
+	else
+		set @isim = 'tek- ' +@isim + ' ' + @soyisim
+	SET @id +=1
+	select(@isim + ' ' + @soyisim)
+END
+
+

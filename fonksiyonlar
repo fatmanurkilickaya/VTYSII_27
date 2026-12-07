@@ -1,0 +1,25 @@
+USE OGRENCILER
+go
+CREATE FUNCTION ogrGetir(@i int )
+RETURNS @sonuc table(
+ID int,
+OGR_NO nvarchar(50),
+OGR_AD nvarchar(50),
+OGR_SOYAD nvarchar(50)
+)
+AS
+BEGIN	
+DECLARE @isim nvarchar(50)
+	SET @i =1;
+	while(@i <=100)
+	begin
+		set @isim = 'isim' + cast(@i as nvarchar(50));
+		insert into @sonuc(OGR_AD) values(@i,@isim);
+		SET @i +=1;
+	end
+return;
+END;
+GO 
+select * from ogrGetir(2);
+
+select * from OGRENCI

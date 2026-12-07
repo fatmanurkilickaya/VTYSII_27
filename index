@@ -1,0 +1,30 @@
+CREATE FUNCTION SayfaSayisi (@ISBN nvarchar(20))
+RETURNS @kitaplar table(
+ISBN nvarchar(20),
+s_sayisi int,
+kitap_adi nvarchar(20)
+)
+AS 
+BEGIN
+	DECLARE @sayfa int
+
+	SELECT @sayfa = s_sayisi
+	from @kitaplar
+	where ISBN = @ISBN
+	RETURN;
+END;
+GO
+SELECT * FROM dbo.SayfaSayisi('12a')
+
+
+CREATE NONCLUSTERED INDEX IX_Kitap_Adi
+ON dbo.Kitaplar2 (kitap_adi)
+GO
+SELECT * FROM dbo.SayfaSayisi('12a')
+
+CREATE DATABASE Kitaplar2
+use Kitaplar2
+Create table kitap2(
+ISBN int primary key,
+kitap_adi nvarchar(20)
+)

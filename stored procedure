@@ -1,0 +1,77 @@
+--stored procedure
+--sürekli kullandığımız sql sorgularını kaydettiğimiz
+-- ve tek komutla çalıştırdığımız yapılardır. (hız)
+use tpcxbb_1gb
+select * from customer
+--1. aşağıdaki procedur ile c_salutation dr. olanları 
+--listeleyen procedure yazalım.
+CREATE PROCEDURE durumlistele1
+as
+begin
+	select c_salutation as unvan,c_email_address as mail 
+	from customer 
+	where c_salutation = 'dr.' or c_salutation = 'Dr.'
+end;
+
+exec durumlistele
+exec durumlistele1
+
+--2. doğum yeri TÜRKİYE olanlara göre 
+--doğum tarihine göre tersten sıralayan store procedure yazalım. (parametreli yazalım.)
+CREATE PROCEDURE DGM_listele_tarih @country nvarchar(20)
+AS
+BEGIN
+	SELECT c_customer_id, c_birth_country, c_salutation, c_birth_year
+	FROM customer
+	WHERE c_birth_country = @country
+	ORDER BY c_birth_year desc
+
+END;
+
+exec DGM_listele 'TURKEY'
+
+exec DGM_listele_tarih 'TURKEY'
+
+
+CREATE PROCEDURE listele @country nvarchar(20)
+AS
+BEGIN
+	SELECT count(c_customer_id), c_birth_country, c_salutation, c_birth_year
+	FROM customer
+	WHERE c_birth_country = @country
+	GROUP BY  c_birth_country, c_salutation, c_birth_year
+	ORDER BY c_birth_year desc
+END;
+
+EXEC listele 'JAMAICA'
+
+--3. aracFiyatiListele adında store procedure oluşturunuz. 
+--   2 parametresi olsun bunlar; minFiyat ve maxFiyat. girilen aralıktaki araçları getirsin.
+create database ARACSTOK
+use ARACSTOK
+create table araclar1(
+id int identity (1,1) not null primary key,
+aracAdi nvarchar(20) not null,
+marka nvarchar(20),
+modeli nvarchar(20),
+fiyat float,
+yakitTipi nvarchar(20)
+)
+use ARACSTOK
+SELECT * FROM araclar1
+insert into araclar1 values('ticari', 'ford', 'x', 14000,'dizel');
+insert into araclar1 values('binek', 'audi', 'Q7', 94000,'benzin');
+insert into araclar1 values('binek', 'fiat', 'x', 24000,'benzin');
+insert into araclar1 values('ticari', 'mercedes', 'e', 204000,'benzin');
+
+CREATE PROCEDURE aracFiyatiListele 
+	@enazFiyat decimal(18,2),
+	@encokFiyat decimal(18,2)
+as
+begin
+	select marka, modeli, fiyat, yakitTipi 
+	from araclar1
+	where  fiyat between @enazFiyat and @encokFiyat 
+end;
+
+exec aracFiyatiListele 14000,60000
